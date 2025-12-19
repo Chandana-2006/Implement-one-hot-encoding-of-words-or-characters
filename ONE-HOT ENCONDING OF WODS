@@ -1,0 +1,34 @@
+# Import numpy for array handling
+import numpy as np
+# Step 1: Create a simple document (list of words)
+words = ["the", "cat", "sat", "on", "the", "mat"]
+
+# Step 2: Create the vocabulary (unique words)
+vocab = sorted(set(words))
+print("Vocabulary:", vocab)
+
+# Step 3: Create a dictionary mapping word -> index
+word_to_index = {word: i for i, word in enumerate(vocab)}
+print("\nWord to Index Mapping:", word_to_index)
+
+# Step 4: Create a one-hot encoded matrix
+
+num_words = len(words)        # Total number of words in the document
+vocab_size = len(vocab)       # Size of the vocabulary
+
+# Create an empty matrix of zeros
+one_hot_matrix = np.zeros((num_words, vocab_size), dtype=int)
+
+# Fill the matrix
+for i, word in enumerate(words):
+    index = word_to_index[word]   # Get index of the word from the dictionary
+    one_hot_matrix[i, index] = 1  # Set that position to 1
+
+# Step 5: Display results
+print
+("\nOne-Hot Encoded Matrix:")
+print(one_hot_matrix)
+
+# Step 6: Show what each row means
+for i, word in enumerate(words):
+    print(f"{word:>5} → {one_hot_matrix[i]}")
